@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static' , filename = 'style.css')}}">
+</head>
+<body>
+
+    <h1 class="topic">typing practice</h1>
+
+    <div class="timee">120</div>
+    <div>
+      <button><a href="{{ url_for('refresh') }}">Refresh</a></button>
+      <button id="btn">stop</button>
+    </div>
+
+<div class="words">
+  <div id="typing-area">
+    {% for word in data %}
+      <div class="word-wrapper" data-target="{{ word }}">
+        <div class="background-word">{{ word }}</div>
+        <input type="text" class="word-input" autocomplete="off" spellcheck="false" />
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<div style="margin-top:1rem;">
+    <button id="check">Check</button>
+  </div>
+
+<div id="summary" style="margin-top:1rem;font-weight:600;"></div>
+
+
+<div class="hai">
+  <input type="text" placeholder="hai">
+</div>
+
+
+  <script src="{{url_for('static' , filename = 'a1.js')}}"></script>
+</body>
+</html>
